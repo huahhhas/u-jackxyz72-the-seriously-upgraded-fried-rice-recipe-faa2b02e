@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""The Seriously Upgraded Fried Rice Recipe.
+"""Crispy chilli-crunch miso fried rice: the seriously upgraded recipe.
 
-Writes one complete fried rice recipe to /output/entry.txt:
-exact sauce/protein/veg/egg/aromatic amounts, step-by-step cooking
-with times and heat, two variations, and three tips for grains that
-stay separate, smoky and never soggy.
+The program writes one complete recipe to /output/entry.txt, with
+exact sauce, protein, vegetable, egg and aromatic amounts, timed
+steps with heat levels, two variations, and three tips for grains
+that stay separate, smoky and never soggy.
 """
+
+import pathlib
 
 ENTRY = """CRISPY CHILLI-CRUNCH MISO FRIED RICE (serves 2)
 Sauce: 2 tbsp soy, 1 tbsp miso paste, 1 tsp rice vinegar, 1 tsp sesame oil, 1 tsp honey, 1 tsp chilli oil, pinch white pepper. Protein: 100g smoked bacon, diced. Veg: 80g frozen peas, 2 spring onions. Egg: 2, beaten. Aromatics: 3 garlic cloves, 1 tbsp grated ginger, 2 tbsp chilli crisp, 1 tsp toasted sesame seeds.
@@ -13,10 +15,11 @@ Sauce: 2 tbsp soy, 1 tbsp miso paste, 1 tsp rice vinegar, 1 tsp sesame oil, 1 ts
 Variations: swap bacon for prawns and a squeeze of lime; or add kimchi and a fried egg on top for a Korean-style kick.
 Tips: cold day-old rice only; keep the wok ripping hot and never crowd it; let the rice sit still so the bottom chars instead of steaming soggy."""
 
+OUTPUT = pathlib.Path("/output/entry.txt")
+
 
 def main() -> None:
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    OUTPUT.write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
